@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stefania Sannino</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-offwhite: #f4f2ed;
+      --bg-surface: #e6e1d6;
+      --ink: #1e1d1b;
+      --ink-light: #f7f5f0;
+      --muted: #6b6861;
+      --border: rgba(30, 29, 27, 0.15);
+      --menu-w: 225px;
+      --thin-gap: 0.55rem;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      background-color: var(--bg-offwhite);
+      color: var(--ink);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100%;
+    }
+
+    /* Menú lateral flotante */
+    .side-menu {
+      position: fixed;
+      top: 1.9rem;
+      left: 1.9rem;
+      width: var(--menu-w);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 1.65rem;
+      background: rgba(250, 249, 245, 0.45);
+    background: rgba(244, 242, 237, 0.24);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    padding: 1rem 1.15rem;
+    border-radius: 6px;
+    }
+
+    .brand-name {
+      font-size: 1.65rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.06rem;
+      font-weight: 300;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      padding: 0.06rem 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      opacity: 0.65;
+      transform: translateX(3px);
+    }
+
+    .nav-btn.active {
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .sub-list {
+      list-style: none;
+      display: none;
+      flex-direction: column;
+      gap: 0.42rem;
+      padding-left: 0.75rem;
+      margin-top: 0.1rem;
+      border-left: 1px solid var(--border);
+    }
+
+    .sub-list.open {
+      display: flex;
+    }
+
+    .sub-btn {
+      background: none;
+      border: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--muted);
+      cursor: pointer;
+      text-align: left;
+      padding: 0.05rem 0;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .sub-btn:hover,
+    .sub-btn.active {
+      color: var(--ink);
+      font-weight: 400;
+      transform: translateX(2px);
+    }
+
+    /* Botón móvil */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      padding: 0 1.1rem;
+      background-color: var(--bg-offwhite);
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+    }
+
+    .mobile-bar-title {
+      font-size: 1.15rem;
+      font-weight: 400;
+    }
+
+    .mobile-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 300;
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    /* Portadas de Photography y Architecture */
+    .screen-rows-wrap {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .fullbleed-row {
+      display: flex;
+      width: 100%;
+      height: 100vh;
+      min-height: 540px;
+    }
+
+    .column-panel {
+      position: relative;
+      flex: 1 1 0;
+      min-width: 0;
+      height: 100%;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      text-align: left;
+      border-right: 1px solid rgba(244, 242, 237, 0.32);
+    }
+
+    .column-panel:last-child {
+      border-right: none;
+    }
+
+    .column-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.55s ease;
+    }
+
+    .column-panel:hover .column-bg {
+      transform: scale(1.04);
+    }
+
+    .column-panel img.real-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      z-index: 1;
+      transition: transform 0.55s ease;
+    }
+
+    .column-panel:hover img.real-photo {
+      transform: scale(1.04);
+    }
+
+    .column-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(
+        to top,
+        rgba(20, 20, 19, 0.64) 0%,
+        rgba(20, 20, 19, 0.12) 42%,
+        rgba(20, 20, 19, 0) 100%
+      );
+      pointer-events: none;
+    }
+
+    .column-label {
+      position: relative;
+      z-index: 3;
+      padding: 1.45rem 1.55rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.1rem, 1.5vw, 1.45rem);
+      font-weight: 300;
+      letter-spacing: 0.01em;
+      color: var(--ink-light);
+    }
+
+    /* Galerías de subsecciones y Art:
+       Filas alternas de 3 y 2, con margen blanco roto fino y última fila adaptada al ancho completo */
+    .gallery-screen-rows {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      padding: var(--thin-gap);
+      gap: var(--thin-gap);
+      background-color: var(--bg-offwhite);
+    }
+
+    .gallery-screen-row {
+      display: grid;
+      width: 100%;
+      height: calc(50vh - 0.825rem);
+      min-height: 280px;
+      gap: var(--thin-gap);
+    }
+
+    .large-photo-card {
+      display: block;
+      height: 100%;
+      min-height: 0;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .large-photo-rect {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      transition: opacity 0.25s ease;
+    }
+
+    .large-photo-card:hover .large-photo-rect {
+      opacity: 0.92;
+    }
+
+    .large-photo-rect img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      z-index: 2;
+    }
+
+    .slot-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      font-size: 0.82rem;
+      color: rgba(30, 29, 27, 0.55);
+      pointer-events: none;
+    }
+
+    /* Mensaje para secciones aún sin fotos */
+    .empty-state {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    /* Vistas de texto (About y Contact) */
+    .inner-page {
+      min-height: 100vh;
+      padding: 2.3rem 3rem 4.5rem calc(var(--menu-w) + 4.2rem);
+      background-color: var(--bg-offwhite);
+    }
+
+    .inner-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.2rem;
+    }
+
+    .inner-title {
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: 0.01em;
+    }
+
+    .inner-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(230px, 340px) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: start;
+      max-width: 920px;
+    }
+
+    .about-photo {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background-color: var(--bg-surface);
+    }
+
+    .about-photo img {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-copy {
+      font-size: 0.88rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--ink);
+      margin-bottom: 1rem;
+      max-width: 56ch;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    .about-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .contact-wrap {
+      padding: 0.6rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .contact-caption {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .contact-link {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.15rem;
+      width: fit-content;
+      word-break: break-word;
+    }
+
+    .contact-link:hover {
+      border-bottom-color: var(--ink);
+    }
+
+    /* Lightbox con fondo oscuro (#141413) y tamaño máximo ampliado */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(20, 20, 19, 0.96);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-top-left {
+      position: fixed;
+      top: 1.65rem;
+      left: 2rem;
+      z-index: 103;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      pointer-events: none;
+    }
+
+    .lightbox-sec {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+    }
+
+    .lightbox-pipe {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: rgba(247, 245, 240, 0.45);
+    }
+
+    .lightbox-sub {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: rgba(247, 245, 240, 0.78);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1.55rem;
+      right: 2rem;
+      z-index: 103;
+      background: none;
+      color: var(--ink-light);
+      border: 1px solid rgba(247, 245, 240, 0.25);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 300;
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      border-color: var(--ink-light);
+    }
+.lightbox-share {
+  position: fixed;
+  top: 1.55rem;
+  right: 9rem;
+  z-index: 103;
+  background: none;
+  color: var(--ink-light);
+  border: 1px solid rgba(247, 245, 240, 0.25);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 300;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.lightbox-share:hover {
+  border-color: var(--ink-light);
+}
+
+    .lightbox-arrow {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 103;
+      background: none;
+      border: none;
+      color: rgba(247, 245, 240, 0.55);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      line-height: 1;
+      padding: 0.6rem 0.85rem;
+      cursor: pointer;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .lightbox-arrow:hover {
+      color: var(--ink-light);
+    }
+
+    .lightbox-prev {
+      left: 1rem;
+    }
+
+    .lightbox-prev:hover {
+      transform: translateY(-50%) translateX(-2px);
+    }
+
+    .lightbox-next {
+      right: 1rem;
+    }
+
+    .lightbox-next:hover {
+      transform: translateY(-50%) translateX(2px);
+    }
+
+    .lightbox-center {
+      width: 100%;
+      height: 100%;
+      padding: 3.4rem 3.8rem 3.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-center img {
+      max-width: 92vw;
+      max-height: 86vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-placeholder {
+      width: min(74vw, 760px);
+      height: min(56vh, 500px);
+      background-color: rgba(247, 245, 240, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      font-size: 0.84rem;
+      color: rgba(247, 245, 240, 0.7);
+    }
+
+    .lightbox-bottom-left {
+      position: fixed;
+      bottom: 1.45rem;
+      left: 2rem;
+      z-index: 103;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 400;
+      color: var(--ink-light);
+      pointer-events: none;
+    }
+
+    @media (max-width: 860px) {
+      .mobile-bar {
+        display: flex;
+      }
+
+      .side-menu {
+        display: none;
+        top: 54px;
+        left: 0;
+        right: 0;
+        width: 100%;
+        padding: 1.2rem 1.4rem 1.8rem;
+        background-color: var(--bg-offwhite);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .side-menu.open {
+        display: flex;
+      }
+
+      .fullbleed-row {
+        flex-direction: column;
+        height: auto;
+        min-height: 0;
+        padding-top: 54px;
+      }
+
+      .screen-rows-wrap .fullbleed-row:nth-child(n+2) {
+        padding-top: 0;
+      }
+
+      .column-panel {
+        width: 100%;
+        height: 46vh;
+        min-height: 210px;
+        border-right: none;
+        border-bottom: 1px solid rgba(244, 242, 237, 0.32);
+      }
+
+      .gallery-screen-rows {
+        padding: 4rem 0.65rem 1.5rem;
+      }
+
+      .gallery-screen-row {
+        grid-template-columns: 1fr !important;
+        height: auto;
+        min-height: 0;
+      }
+
+      .large-photo-card {
+        height: 44vh;
+        min-height: 230px;
+      }
+
+      .inner-page {
+        padding: 5rem 1.3rem 3.5rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lightbox-top-left {
+        top: 1.2rem;
+        left: 1.1rem;
+      }
+
+      .lightbox-close {
+        top: 1.1rem;
+        right: 1.1rem;
+      }
+
+      .lightbox-center {
+        padding: 3.8rem 2.2rem 3.4rem;
+      }
+
+      .lightbox-center img {
+        max-width: 90vw;
+        max-height: 82vh;
+      }
+
+      .lightbox-prev {
+        left: 0.3rem;
+      }
+
+      .lightbox-next {
+        right: 0.3rem;
+      }
+
+      .lightbox-bottom-left {
+        bottom: 1.15rem;
+        left: 1.1rem;
+      }
+    }
+  .sub-btn {
+  color: var(--ink) !important;
+  opacity: 0.95;
+}
+</style>
+</head>
+<body>
+  <div class="mobile-bar">
+    <span class="mobile-bar-title">Stefania Sannino</span>
+    <button class="mobile-toggle" id="mobileToggle" type="button">Menu</button>
+  </div>
+
+  <aside class="side-menu" id="sideMenu">
+    <div class="brand-name">Stefania Sannino</div>
+
+    <nav aria-label="Navegación principal">
+      <ul class="nav-list">
+        <li class="nav-group">
+          <button class="nav-btn active" data-section="Photography" type="button">Photography</button>
+          <ul class="sub-list open" id="sub-photography">
+            <li><button class="sub-btn" data-section="Photography" data-sub="Architectural" type="button">Architectural</button></li>
+            <li><button class="sub-btn" data-section="Photography" data-sub="Urban" type="button">Urban</button></li>
+            <li><button class="sub-btn" data-section="Photography" data-sub="Landscapes" type="button">Landscapes</button></li>
+            <li><button class="sub-btn" data-section="Photography" data-sub="Flora" type="button">Flora</button></li>
+            <li><button class="sub-btn" data-section="Photography" data-sub="Details" type="button">Details</button></li>
+          </ul>
+        </li>
+
+        <li class="nav-group">
+          <button class="nav-btn" data-section="Architecture" type="button">Architecture</button>
+          <ul class="sub-list" id="sub-architecture">
+            <li><button class="sub-btn" data-section="Architecture" data-sub="Casa àurea" type="button">Casa àurea</button></li>
+            <li><button class="sub-btn" data-section="Architecture" data-sub="Velvet ritual" type="button">Velvet ritual</button></li>
+            <li><button class="sub-btn" data-section="Architecture" data-sub="Cafe literario" type="button">Cafe literario</button></li>
+          </ul>
+        </li>
+
+        <li class="nav-group">
+          <button class="nav-btn" data-section="Art" type="button">Art</button>
+        </li>
+
+        <li class="nav-group">
+          <button class="nav-btn" data-section="About" type="button">About</button>
+        </li>
+
+        <li class="nav-group">
+          <button class="nav-btn" data-section="Contact" type="button">Contact</button>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main id="app"></main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada">
+    <div class="lightbox-top-left" id="lightboxHeader"></div>
+    <button class="lightbox-close" id="lightboxClose" type="button">Cerrar [esc]</button><button class="lightbox-share" id="lightboxShare" type="button">Compartir</button>
+    <button class="lightbox-arrow lightbox-prev" id="lightboxPrev" type="button" aria-label="Foto anterior">&lt;</button>
+    <div class="lightbox-center" id="lightboxStage"></div>
+    <button class="lightbox-arrow lightbox-next" id="lightboxNext" type="button" aria-label="Foto siguiente">&gt;</button>
+    <div class="lightbox-bottom-left" id="lightboxCaption"></div>
+  </div>
+
+  <script>
+    function buildSlots(folderPrefix, baseTitle, count) {
+      const list = [];
+      for (let i = 1; i <= count; i++) {
+        const num = String(i).padStart(2, "0");
+        list.push({
+          src: `${folderPrefix}/${num}.jpeg`,
+          altSrc: `${folderPrefix}/${num}.jpg`,
+          title: `${baseTitle} ${num}`
+        });
+      }
+      return list;
+    }
+
+    const COLUMN_TONES = [
+      "linear-gradient(160deg, #b8b0a2 0%, #8f8677 100%)",
+      "linear-gradient(160deg, #9fa5a8 0%, #6d7377 100%)",
+      "linear-gradient(160deg, #b5a68c 0%, #87785f 100%)",
+      "linear-gradient(160deg, #9ba696 0%, #6c7767 100%)",
+      "linear-gradient(160deg, #b8a89f 0%, #8a7970 100%)"
+    ];
+
+    const SLOT_TONES = [
+      "#e2ddd2",
+      "#d7d9db",
+      "#e0d8c8",
+      "#d4dcd1",
+      "#e2d8d3"
+    ];
+
+    // Cantidades exactas según tus carpetas actuales
+    const SITE_DATA = {
+      Photography: {
+        subsections: {
+          Architectural: buildSlots("fotos/photography/architectural", "Architectural", 22),
+          Urban: buildSlots("fotos/photography/urban", "Urban", 27),
+          Landscapes: buildSlots("fotos/photography/landscapes", "Landscapes", 19),
+          Flora: buildSlots("fotos/photography/flora", "Flora", 14),
+          Details: buildSlots("fotos/photography/details", "Details", 7)
+        }
+      },
+      Architecture: {
+        subsections: {
+          "Casa àurea": buildSlots("fotos/architecture/casa-aurea", "Casa àurea", 4),
+          "Velvet ritual": buildSlots("fotos/architecture/velvet-ritual", "Velvet ritual", 6),
+          "Cafe literario": buildSlots("fotos/architecture/cafe-literario", "Cafe literario", 7)
+        }
+      },
+      Art: {
+        photos: buildSlots("fotos/art", "Art", 22)
+      },
+      About: {
+        photo: "fotos/about/stefania.jpeg",
+        altPhoto: "fotos/about/stefania.jpg",
+        text: "Aquí irá tu biografía y presentación personal."
+      },
+      Contact: {
+        email: "stefania.n.sannino.com@gmail.com"
+      }
+    };
+
+    const state = {
+      section: "Photography",
+      subsection: null
+    };
+
+    const lightboxState = {
+      items: [],
+      index: 0,
+      sectionLabel: "",
+      subLabel: ""
+    };
+
+    const appEl = document.getElementById("app");
+    const navButtons = document.querySelectorAll(".nav-btn");
+    const subButtons = document.querySelectorAll(".sub-btn");
+    const subPhotoList = document.getElementById("sub-photography");
+    const subArchList = document.getElementById("sub-architecture");
+    const sideMenuEl = document.getElementById("sideMenu");
+    const mobileToggleEl = document.getElementById("mobileToggle");
+
+    const lightboxEl = document.getElementById("lightbox");
+    const lightboxHeaderEl = document.getElementById("lightboxHeader");
+    const lightboxStageEl = document.getElementById("lightboxStage");
+    const lightboxCaptionEl = document.getElementById("lightboxCaption");
+    const lightboxCloseEl = document.getElementById("lightboxClose");
+    const lightboxPrevEl = document.getElementById("lightboxPrev");
+    const lightboxNextEl = document.getElementById("lightboxNext");
+
+    function renderLightboxHeader(sectionLabel, subLabel) {
+      lightboxHeaderEl.innerHTML = "";
+      const secSpan = document.createElement("span");
+      secSpan.className = "lightbox-sec";
+      secSpan.textContent = (sectionLabel || "").toUpperCase();
+      lightboxHeaderEl.appendChild(secSpan);
+
+      if (subLabel) {
+        const pipeSpan = document.createElement("span");
+        pipeSpan.className = "lightbox-pipe";
+        pipeSpan.textContent = "|";
+        lightboxHeaderEl.appendChild(pipeSpan);
+
+        const subSpan = document.createElement("span");
+        subSpan.className = "lightbox-sub";
+        subSpan.textContent = subLabel;
+        lightboxHeaderEl.appendChild(subSpan);
+      }
+    }
+
+    function renderCurrentLightboxPhoto() {
+      const entry = lightboxState.items[lightboxState.index];
+      if (!entry) return;
+
+      const { photo, isReal, resolvedSrc } = entry;
+      renderLightboxHeader(lightboxState.sectionLabel, lightboxState.subLabel);
+      lightboxStageEl.innerHTML = "";
+
+      if (isReal) {
+        const img = document.createElement("img");
+        img.src = resolvedSrc || photo.src;
+        img.alt = photo.title || "";
+        lightboxStageEl.appendChild(img);
+      } else {
+        const placeholder = document.createElement("div");
+        placeholder.className = "lightbox-placeholder";
+        placeholder.textContent = `No se encontró ${photo.src} ni .jpg`;
+        lightboxStageEl.appendChild(placeholder);
+      }
+
+      lightboxCaptionEl.textContent = photo.title || "";
+    }
+
+    function openLightbox(items, startIndex, sectionLabel, subLabel) {
+      lightboxState.items = items;
+      lightboxState.index = startIndex;
+      lightboxState.sectionLabel = sectionLabel || "";
+      lightboxState.subLabel = subLabel || "";
+      renderCurrentLightboxPhoto();
+      lightboxEl.classList.add("open");
+      history.replaceState(null, "", buildShareUrl());
+    }
+
+    function stepLightbox(delta) {
+      if (!lightboxState.items.length) return;
+      const len = lightboxState.items.length;
+      lightboxState.index = (lightboxState.index + delta + len) % len;
+      renderCurrentLightboxPhoto();
+      history.replaceState(null, "", buildShareUrl());
+    }
+
+    function closeLightbox() {
+      lightboxEl.classList.remove("open");
+      lightboxStageEl.innerHTML = "";
+      lightboxState.items = [];
+    }
+const lightboxShareEl = document.getElementById("lightboxShare");
+
+function buildShareUrl() {
+  const params = new URLSearchParams();
+  params.set("section", state.section);
+  if (state.subsection) params.set("sub", state.subsection);
+  if (lightboxState.items.length > 0) {
+    params.set("photo", String(lightboxState.index + 1));
+  }
+  const base = window.location.href.split("#")[0];
+  return `${base}#${params.toString()}`;
+}
+
+async function shareCurrentPhoto() {
+  const entry = lightboxState.items[lightboxState.index];
+  if (!entry) return;
+  const shareUrl = buildShareUrl();
+  const title = entry.photo?.title || "Stefania Sannino";
+
+  try {
+    if (navigator.share && window.location.protocol.startsWith("http")) {
+      await navigator.share({ title, text: `${title} — Stefania Sannino`, url: shareUrl });
+      return;
+    }
+  } catch (err) {
+    if (err && err.name === "AbortError") return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(shareUrl);
+    lightboxShareEl.textContent = "Enlace copiado";
+  } catch {
+    window.prompt("Copia este enlace:", shareUrl);
+  }
+  setTimeout(() => {
+    lightboxShareEl.textContent = "Compartir";
+  }, 1800);
+}
+
+if (lightboxShareEl) {
+  lightboxShareEl.addEventListener("click", (e) => {
+    e.stopPropagation();
+    shareCurrentPhoto();
+  });
+}
+    lightboxCloseEl.addEventListener("click", closeLightbox);
+    lightboxPrevEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      stepLightbox(-1);
+    });
+    lightboxNextEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      stepLightbox(1);
+    });
+    lightboxEl.addEventListener("click", (e) => {
+      if (e.target === lightboxEl || e.target === lightboxStageEl) {
+        closeLightbox();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!lightboxEl.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
+    });
+
+    mobileToggleEl.addEventListener("click", () => {
+      sideMenuEl.classList.toggle("open");
+    });
+
+    function syncMenuState() {
+      navButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.section === state.section);
+      });
+
+      subPhotoList.classList.toggle("open", state.section === "Photography");
+      subArchList.classList.toggle("open", state.section === "Architecture");
+
+      subButtons.forEach((btn) => {
+        const isCurrent =
+          btn.dataset.section === state.section &&
+          btn.dataset.sub === state.subsection;
+        btn.classList.toggle("active", isCurrent);
+      });
+    }
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.section = btn.dataset.section;
+        state.subsection = null;
+        sideMenuEl.classList.remove("open");
+        syncMenuState();
+        render();
+      });
+    });
+
+    subButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.section = btn.dataset.section;
+        state.subsection = btn.dataset.sub;
+        sideMenuEl.classList.remove("open");
+        syncMenuState();
+        render();
+      });
+    });
+
+    function renderSubsectionPortals(sectionName, subsObj) {
+      const wrap = document.createElement("div");
+      wrap.className = "screen-rows-wrap";
+
+      const entries = Object.entries(subsObj);
+      const groups =
+        sectionName === "Photography"
+          ? [entries.slice(0, 3), entries.slice(3)].filter((g) => g.length > 0)
+          : [entries];
+
+      let toneOffset = 0;
+
+      groups.forEach((group) => {
+        const row = document.createElement("div");
+        row.className = "fullbleed-row";
+
+        group.forEach(([subName, photos]) => {
+          const panel = document.createElement("button");
+          panel.type = "button";
+          panel.className = "column-panel";
+
+          const bg = document.createElement("div");
+          bg.className = "column-bg";
+          bg.style.background = COLUMN_TONES[toneOffset % COLUMN_TONES.length];
+          toneOffset++;
+          panel.appendChild(bg);
+
+          const first = photos && photos[0];
+          if (first && first.src) {
+            const img = document.createElement("img");
+            img.className = "real-photo";
+            img.src = first.src;
+            img.alt = subName;
+            img.addEventListener("error", () => {
+              if (first.altSrc && img.src.endsWith(".jpeg")) {
+                img.src = first.altSrc;
+              } else {
+                img.remove();
+              }
+            });
+            panel.appendChild(img);
+          }
+
+          const label = document.createElement("span");
+          label.className = "column-label";
+          label.textContent = subName;
+          panel.appendChild(label);
+
+          panel.addEventListener("click", () => {
+            state.subsection = subName;
+            syncMenuState();
+            render();
+          });
+
+          row.appendChild(panel);
+        });
+
+        wrap.appendChild(row);
+      });
+
+      appEl.appendChild(wrap);
+    }
+
+    function chunkAlternating32(items) {
+      const rows = [];
+      let i = 0;
+      let takeThree = true;
+      while (i < items.length) {
+        const size = takeThree ? 3 : 2;
+        rows.push({
+          photos: items.slice(i, i + size)
+        });
+        i += size;
+        takeThree = !takeThree;
+      }
+      return rows;
+    }
+
+    function renderAlternatingScreenGallery(photos, sectionLabel, subLabel) {
+      if (!photos || photos.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = `Próximamente — ${subLabel || sectionLabel}`;
+        appEl.appendChild(empty);
+        return;
+      }
+
+      const wrap = document.createElement("div");
+      wrap.className = "gallery-screen-rows";
+
+      const galleryEntries = photos.map((photo) => ({
+        photo,
+        isReal: false,
+        resolvedSrc: photo.src
+      }));
+      const rows = chunkAlternating32(photos);
+      let globalIndex = 0;
+
+      rows.forEach((rowObj) => {
+        const rowEl = document.createElement("div");
+        rowEl.className = "gallery-screen-row";
+        // Adapta las columnas exactamente al número de fotos de esta fila (la última fila se estira al ancho completo)
+        rowEl.style.gridTemplateColumns = `repeat(${rowObj.photos.length}, minmax(0, 1fr))`;
+
+        rowObj.photos.forEach((photo) => {
+          const idx = globalIndex++;
+          const entry = galleryEntries[idx];
+          const card = document.createElement("article");
+          card.className = "large-photo-card";
+
+          const rect = document.createElement("div");
+          rect.className = "large-photo-rect";
+          rect.style.backgroundColor = SLOT_TONES[idx % SLOT_TONES.length];
+
+          const slotText = document.createElement("span");
+          slotText.className = "slot-label";
+          slotText.textContent = photo.title || `Espacio ${idx + 1}`;
+          rect.appendChild(slotText);
+
+          const img = document.createElement("img");
+          img.src = photo.src;
+          img.alt = photo.title || "";
+          img.addEventListener("load", () => {
+            entry.isReal = true;
+            entry.resolvedSrc = img.src;
+            slotText.remove();
+          }, { once: true });
+          img.addEventListener("error", () => {
+            if (photo.altSrc && img.src.endsWith(".jpeg")) {
+              img.src = photo.altSrc;
+            } else {
+              entry.isReal = false;
+              img.remove();
+            }
+          });
+          rect.appendChild(img);
+
+          card.appendChild(rect);
+          card.addEventListener("click", () =>
+            openLightbox(galleryEntries, idx, sectionLabel, subLabel)
+          );
+
+          rowEl.appendChild(card);
+        });
+
+        wrap.appendChild(rowEl);
+      });
+
+      appEl.appendChild(wrap);
+    }
+
+    function renderAboutPage() {
+      const page = document.createElement("section");
+      page.className = "inner-page";
+
+      page.innerHTML = `
+        <div class="inner-header">
+          <h1 class="inner-title">About</h1>
+          <div class="inner-sub">Stefania Sannino</div>
+        </div>
+        <div class="about-grid">
+          <div class="about-photo" id="aboutPhotoBox">
+            <span class="slot-label" id="aboutSlotLabel">Tu foto aquí</span>
+          </div>
+          <div>
+            <div class="about-copy">
+  <p>¡Hola! Soy Stefania Sannino, arquitecta apasionada del arte en todas sus formas: desde la fotografía hasta el dibujo y la acuarela, pasando por el clima de un interior y el oficio silencioso de construir. Creo en una arquitectura cercana, atenta a cómo se siente un espacio cuando cae la tarde o cuando se usa todos los días, sin apuro. Me conmueve lo que el buen diseño puede hacer por la vida cotidiana: ordenar el entorno para que las personas vivan más a gusto, dejando aire entre lo que se construye y lo que se vive.</p>
+  <p>Trabajo desde la escala humana, escuchando cómo se habita un lugar a través de los materiales, la luz, el color y el detalle constructivo. Más allá de que algo funcione o se vea bien en una foto, busco el roce de una madera, el giro lento del sol sobre el muro y lo que permanece en el aire cuando la sala queda vacía.</p>
+  <p>Me formé entre Italia y Argentina, y hoy vivo en Barcelona. Haber crecido y estudiado entre esos territorios me enseñó a mirar con paciencia, a traducir distintas formas de entender el oficio y a encontrar belleza tanto en la estructura de un edificio o la intimidad de una casa como en una calle transitada, un objeto en pausa, un estudio botánico o el trazo lento de una acuarela.</p>
+  <p>Este portafolio reúne esos cruces sin separar del todo el oficio de proyectar de la costumbre de mirar. Es un archivo vivo donde conviven la fotografía, el dibujo y el espacio, con la misma intención: detener el tiempo un instante y construir atmósferas que acompañen.</p>
+</div>
+         
+          </div>
+        </div>
+      `;
+
+      appEl.appendChild(page);
+
+      const box = document.getElementById("aboutPhotoBox");
+      const slot = document.getElementById("aboutSlotLabel");
+      const img = document.createElement("img");
+      img.src = SITE_DATA.About.photo;
+      img.alt = "Stefania Sannino";
+      img.addEventListener("load", () => {
+        if (slot) slot.remove();
+      }, { once: true });
+      img.addEventListener("error", () => {
+        if (SITE_DATA.About.altPhoto && img.src.endsWith(".jpeg")) {
+          img.src = SITE_DATA.About.altPhoto;
+        } else {
+          img.remove();
+        }
+      });
+      box.appendChild(img);
+    }
+
+    function renderContactPage() {
+      const page = document.createElement("section");
+      page.className = "inner-page";
+
+      page.innerHTML = `
+        <div class="inner-header">
+          <h1 class="inner-title">Contact</h1>
+          <div class="inner-sub">Correo</div>
+        </div>
+        <div class="contact-wrap">
+          <span class="contact-caption">Escribir a</span>
+          <a class="contact-link" href="mailto:${SITE_DATA.Contact.email}">${SITE_DATA.Contact.email}</a>
+        </div>
+      `;
+
+      appEl.appendChild(page);
+    }
+
+    function render() {
+      appEl.innerHTML = "";
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      if (state.section === "Photography" || state.section === "Architecture") {
+        const subs = SITE_DATA[state.section].subsections;
+        if (!state.subsection) {
+          renderSubsectionPortals(state.section, subs);
+        } else {
+          renderAlternatingScreenGallery(
+            subs[state.subsection] || [],
+            state.section,
+            state.subsection
+          );
+        }
+      } else if (state.section === "Art") {
+        renderAlternatingScreenGallery(SITE_DATA.Art.photos || [], "Art", null);
+      } else if (state.section === "About") {
+        renderAboutPage();
+      } else if (state.section === "Contact") {
+        renderContactPage();
+      }
+    }
+
+    syncMenuState();
+    render();
+  </script>
+</body>
+</html>
