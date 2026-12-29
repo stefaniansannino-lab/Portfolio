@@ -757,18 +757,18 @@
   </div>
 
   <script>
-    function buildSlots(folderPrefix, baseTitle, count) {
-      const list = [];
-      for (let i = 1; i <= count; i++) {
-        const num = String(i).padStart(2, "0");
-        list.push({
-          src: `${folderPrefix}/${num}.jpeg`,
-          altSrc: `${folderPrefix}/${num}.jpg`,
-          title: `${baseTitle} ${num}`
-        });
-      }
-      return list;
-    }
+    function buildSlots(folderPrefix, baseTitle, count, customTitles = []) {
+  const list = [];
+  for (let i = 1; i <= count; i++) {
+    const num = String(i).padStart(2, "0");
+    list.push({
+      src: `${folderPrefix}/${num}.jpeg`,
+      altSrc: `${folderPrefix}/${num}.jpg`,
+      title: customTitles[i - 1] || `${baseTitle} ${num}`
+    });
+  }
+  return list;
+}
 
     const COLUMN_TONES = [
       "linear-gradient(160deg, #b8b0a2 0%, #8f8677 100%)",
@@ -784,34 +784,181 @@
       "#e0d8c8",
       "#d4dcd1",
       "#e2d8d3"
-    ];
+    ]; const TITLES = {
+  architectural: [
+    "Plaza Kossuth | Budapest, Hungría",
+    "Parlamento de Hungría | Budapest",
+    "Raiffeisen Bank | Canal del Danubio, Viena",
+    "Racionalismo en voladizo",
+    "El ladrillo georgiano del siglo XIX | Dublín, Irlanda",
+    "Library & Learning Centre, Zaha Hadid | Viena, Austria",
+    "Arquitectura vernácula de adobe al pie del Cerro de los Siete Colores | Purmamarca, Jujuy, Argentina",
+    "Kubuswoningen, Piet Blom | Róterdam, Países Bajos",
+    "El bosque urbano de Piet Blom",
+    "Grilla sobre el Liffey | Dublín, Irlanda",
+    "Gótico brabantino en la Grand-Place, 1401 | Ayuntamiento de Bruselas, Bélgica",
+    "Tejado vidriado neogótico en Buda, s. XIX | Iglesia de Matías, Budapest, Hungría",
+    "Modernisme de Gaudí | Park Güell, Barcelona, España",
+    "Néprajzi Múzeum en Városliget | Budapest, Hungría",
+    "Manifiesto construido de De Stijl, 1924 | Casa Rietveld Schröder, Utrecht, Países Bajos",
+    "Fachadas flamencas en el Grote Markt | Brujas, Bélgica",
+    "Académie des Jeux Floraux | Toulouse, Francia",
+    "Memoria de encofrado | Barcelona, España",
+    "Mies en el 1929 | Pabellón Alemán, Barcelona, España",
+    "Mirador abovedado sobre el Tirreno | Isola d'Ischia, Italia",
+    "Hierro visto y destellos de ámbar | Barcelona, España",
+    "Una galería con vista al Bosque de Arrayanes | Isla Victoria, Bariloche, Argentina"
+  ],
+  urban: [
+    "Perpiñán | Francia",
+    "Barrio The Temple Bar | Dublín, Irlanda",
+    "Dublín | Irlanda",
+    "Tarragona | España",
+    "Nel Decumano Inferiore di Partenope | Spaccanapoli, Napoli, Italia",
+    "Recorrido urbano en niveles: paseo alto y ribera abrazando el Garona | Toulouse, Francia",
+    "Port de la Daurade | Toulouse, Francia",
+    "La cubierta ajardinada del Néprajzi Múzeum | Budapest, Hungría",
+    "Cubierta para el ciudadano | Budapest, Hungría",
+    "Analógica | Eje de canal en clave flamenca | Brujas, Bélgica",
+    "Torre gótica de la catedral de Utrecht | Utrecht, Países Bajos",
+    "Pont Saint-Pierre | Toulouse, Francia",
+    "Bailes en la orilla | Toulouse, Francia",
+    "Perpiñán | Francia",
+    "Zaragoza | España",
+    "Mont des Arts | Bruselas, Bélgica",
+    "Monumentalismo sobrio a escala peatonal | Bruselas, Bélgica",
+    "Malahide | Irlanda",
+    "La Domtoren | Utrecht, Países Bajos",
+    "Sobre el río Liffey | Dublín, Irlanda",
+    "La cúpula neoclásica de la Basílica de San Esteban | Budapest, Hungría",
+    "La aguja gótica de la Catedral de San Martín | Bratislava, Eslovaquia",
+    "Canal analógico | Utrecht, Países Bajos",
+    "Donaukanal | Viena, Austria",
+    "En voladizo | Barcelona, España",
+    "Damero urbano | Bruselas, Bélgica",
+    "Torre Glòries | Barcelona, España"
+  ],
+  landscapes: [
+    "A 4.170 m sobre el nivel del mar | Jujuy, Argentina",
+    "Paseo de los Colorados | Jujuy, Argentina",
+    "Granatello di Portici | Napoli, Italia",
+    "Adobe en tono durazno | Jujuy, Argentina",
+    "Adobe en tono durazno | Jujuy, Argentina",
+    "Cerro Llao Llao | Bariloche, Argentina",
+    "Mendoza | Argentina",
+    "Llama indiferente | Jujuy, Argentina",
+    "Mirador desde el Circuito Chico | Bariloche, Argentina",
+    "Cisne de Saint Stephen's Green Park | Dublín, Irlanda",
+    "Lago Escondido | Bariloche, Argentina",
+    "En el guion | Jujuy, Argentina",
+    "Chicha al cruzar el Paraná | Entre Ríos, Argentina",
+    "Analógica del Granatello | Portici, Napoli, Italia",
+    "Cumbre de las Ruinas de Devín | Bratislava, Eslovaquia",
+    "Potrerillos | Mendoza, Argentina",
+    "Playa sin viento | Bariloche, Argentina",
+    "La bahía | Bariloche, Argentina",
+    "Castelldefels | Baix Llobregat, Barcelona"
+  ],
+  flora: [
+    "La Dietesia",
+    "La Alocasia de Pasco y Dorrego",
+    "La Roseta Suculenta del Abasto",
+    "La Rosa de China",
+    "La Rockrose",
+    "La corteza de un árbol de 650 años | Bosque de Arrayanes",
+    "Los Gamones",
+    "Las Tropicales",
+    "La Passionaria",
+    "La Gerbera",
+    "El Papavero",
+    "Un Cactus de la Casa Taller",
+    "La Iris",
+    "Triunfo de Sucus"
+  ],
+  details: [
+    "Casa Taller de Gabriel Dubois | Alta Gracia",
+    "Art Nouveau de Picasso | Barcelona, España",
+    "Damero en San Telmo | Buenos Aires, Argentina",
+    "Rood-blauwe del 1917, Gerrit Rietveld | Utrecht, Países Bajos",
+    "Caracolito De Stijl",
+    "Equilibrio | Quebrada de las Conchas, Salta, Argentina",
+    "Bronce y penumbra"
+  ],
+  casaAurea: [
+    "Zona de estar",
+    "Cocina isla",
+    "Comedor",
+    "Materia y tacto"
+  ],
+  velvetRitual: [
+    "Galería de lavado",
+    "Zona lavabos",
+    "Tocador",
+    "Aseo",
+    "Aseo",
+    "Materia y tacto"
+  ],
+  cafeLiterario: [
+    "Acceso a barra de café",
+    "Barra principal y bancada",
+    "Barra",
+    "Salón de estar y zona común",
+    "Biblioteca y sala de lectura",
+    "Mesas compartidas de coworking",
+    "Materia y tacto"
+  ],
+  art: [
+    "Un girasol",
+    "Flor de pandemia en Napoli",
+    "Rosa del Rosedal",
+    "Ischia terme, 2022",
+    "Amarillo Abstract",
+    "Papaveros",
+    "Acqua Marina",
+    "Rosa del Rosedal",
+    "Con Willy sobre dos ruedas",
+    "Vista al Paraná",
+    "Albero chiatto de la calle Moreno",
+    "Rojos",
+    "Amarillos",
+    "Rosas",
+    "Azules",
+    "Verdes",
+    "Texturas | Estudio de pincel cuadrado",
+    "Texturas | Estudio de pincel con depósito grande",
+    "Texturas | Estudio de pincel redondo",
+    "Texturas | Estudio de pincel semiabierto",
+    "Texturas | Estudio de pincel fino",
+    "Recuerdos perdidos"
+  ]
+};
 
     // Cantidades exactas según tus carpetas actuales
     const SITE_DATA = {
       Photography: {
         subsections: {
-          Architectural: buildSlots("architectural", "Architectural", 22),
-          Urban: buildSlots("urban", "Urban", 27),
-          Landscapes: buildSlots("landscapes", "Landscapes", 19),
-          Flora: buildSlots("flora", "Flora", 14),
-          Details: buildSlots("details", "Details", 7)
+        Architectural: buildSlots("architectural", "Architectural", 22, TITLES.architectural),
+        Urban: buildSlots("urban", "Urban", 27, TITLES.urban),
+        Landscapes: buildSlots("landscapes", "Landscapes", 19, TITLES.landscapes),
+        Flora: buildSlots("flora", "Flora", 14, TITLES.flora),
+        Details: buildSlots("details", "Details", 7, TITLES.details)
         }
       },
-      Architecture: {
-        subsections: {
-          "Casa àurea": buildSlots("casa-aurea", "Casa àurea", 4),
-          "Velvet ritual": buildSlots("velvet-ritual", "Velvet ritual", 6),
-          "Cafe literario": buildSlots("cafe-literario", "Cafe literario", 7)
-        }
-      },
-      Art: {
-        photos: buildSlots("art", "Art", 22)
-      },
-      About: {
-        photo: "about/stefania.jpeg",
-        altPhoto: "about/stefania.jpg",
-        text: "Aquí irá tu biografía y presentación personal."
-      },
+     Architecture: {
+      subsections: {
+        "Casa àurea": buildSlots("casa-aurea", "Casa àurea", 4, TITLES.casaAurea),
+        "Velvet ritual": buildSlots("velvet-ritual", "Velvet ritual", 6, TITLES.velvetRitual),
+        "Cafe literario": buildSlots("cafe-literario", "Cafe literario", 7, TITLES.cafeLiterario)
+      }
+    },
+    Art: {
+      photos: buildSlots("art", "Art", 22, TITLES.art)
+    },
+     About: {
+      photo: "about/stefania.jpeg",
+      altPhoto: "about/stefania.jpg",
+      text: "¡Hola!\n\nSoy Stefania Sannino, arquitecta apasionada del arte en todas sus formas: desde la fotografía hasta el dibujo y la acuarela, pasando por el diseño de interiores y el rigor de construir.\n\nEntiendo la arquitectura como una herramienta práctica y cercana para hacer más amable el día a día: espacios claros, funcionales y duraderos, pensados para acoger y habitarse con naturalidad. Trabajo desde la escala humana, atenta a cómo se vive un lugar a través de los materiales, la luz, el color y el detalle constructivo.\n\nMe formé entre Italia y Argentina, y hoy vivo en Barcelona. Este portafolio reúne esos cruces entre mi recorrido, la disciplina técnica y la observación cotidiana. Es un archivo vivo donde conviven la fotografía, el dibujo y el espacio, con una misma intención: registrar con precisión y construir atmósferas que acompañen."
+    },
       Contact: {
         email: "stefania.n.sannino.com@gmail.com"
       }
